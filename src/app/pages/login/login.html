@@ -1,0 +1,50 @@
+<div class="wrapper d-flex align-items-center">
+    <div class="container py-5  ">
+        <div class="row align-items-center gx-5">
+            <div class="col-md-6 d-flex justify-content-center ">
+                <div class="container first_half justify-content-center">
+
+                    <form class="text-center" #loginForm="ngForm" (ngSubmit)="submitForm(loginForm)" novalidat>
+                        <p class="home_Care mb-5">H<span>o</span>me Care</p>
+                        <p class="sign_in">Sign in to continue</p>
+
+                        <input class="form-control name mb-4" type="text" placeholder="Name"
+                            name="name"
+                            [(ngModel)]="name"
+                            required
+                            #nameField="ngModel">
+                        <p *ngIf="nameField?.errors?.['required'] && nameField?.touched" class="error-msg">
+                            Name is required
+                        </p>
+
+                        <input class="form-control name mb-4" type="email" placeholder="Email" name="email"
+                            [(ngModel)]="email" required email #emailField="ngModel">
+                        <p *ngIf="emailField?.errors?.['required'] && emailField?.touched" class="error-msg">
+                            Email is required
+                        </p>
+                        <p *ngIf="emailField?.errors?.['email'] && emailField?.touched" class="error-msg">
+                            Enter a valid email
+                        </p>
+
+                        <button type="submit" class="btn otp_Button w-100 mb-4" [disabled]="!loginForm.valid">Get OTP</button>
+                        <p class="terms">By Clicking on Sign In, I accept the <span>Terms & Condition</span> & <span>
+                                Policy</span></p>
+                        <div class="d-flex align-items-center my-3">
+                            <hr class="flex-grow-1">
+                            <span class="mx-2 or">OR</span>
+                            <hr class="flex-grow-1">
+                        </div>
+                        <p class="service_Partner">Are You a Service Partner?</p>
+                        <p class="join_Now">Join Now</p>
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 text-center d-none d-md-block">
+                <img src="assets/images/Signup_photo.png" class="img-fluid" alt="Login Image">
+            </div>
+        </div>
+    </div>
+</div>
